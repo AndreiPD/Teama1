@@ -1,0 +1,124 @@
+Student : Andrei-Daniel Predoiu
+Grupa   : 421E
+Echipa  : E01
+
+Tema1
+├── problema1/
+│   ├── employee.py
+│   ├── manager.py
+│   └── main.py
+├── problema2/
+│   ├── main.py
+│   └── data.csv  
+└── documentatie.txt
+
+
+1. Prerequisites & run
+
+Valori  : X = 13, Y = 7
+
+Este necesar Python 3 instalat
+   
+Deschideti terminalul/cmd in Tema1
+
+python -m venv .venv
+.venv\Scripts\activate
+
+Instalati bibliotecile: 
+   https://pandas.pydata.org/docs/getting_started/install.html
+   pip install pandas
+   
+   https://matplotlib.org/stable/
+   pip install matplotlib
+
+[Problema 1]
+Porniti programul cu:
+    python problema1/main.py 
+         sau
+    py problema1/main.py
+    
+
+[Problema 2]
+Porniti programul cu:
+    python problema2/main.py 
+         sau
+    py problema2/main.py
+
+
+2. Explicatia
+
+
+[Calculul valorilor X si Y]
+X este numarul de caractere din toate prenumele, inclusiv cratimele, iar Y este numarul de caractere din numele de familie.
+	Andrei-Daniel -> X=6+1+6=13 
+	Predoiu       -> Y=7 
+ 	Restul        -> 13 % 6 = 1
+
+Pentru 1, metoda display_employee() din clasa Manager trebuie sa afiseze doar numele angajatului
+
+Enuntul cere Y/5 manageri si Y/6 taskuri:
+  - numar manageri : 7 // 5 = 1 manager
+  - numar taskuri  : 7 // 6 = 1 task pentru fiecare manager
+
+[Problema 1]
+
+i. employee.py
+  class Employee: defineste clasa de baza.
+  empCount: variabila de clasa, comuna tuturor instantelor.
+  __init__: constructorul; parametrii self, name si salary initializeaza atributele obiectului.
+  self.tasks = {}: creeaza un dictionar gol (cheile sunt numele taskurilor, iar valorile sunt statusurile)
+  Employee.empCount += 1: incrementeaza numarul de angajati la crearea unui obiect
+  display_employee(): afiseaza numele si salariul unui angajat obisnuit.
+  update_salary(): modifica salariul.
+  modify_task(): adauga un task sau ii modifica statusul.
+  display_task(): parcurge dictionarul si afiseaza taskurile care au statusul primit ca argument
+
+ii. manager.py
+  class Manager(Employee): arata ca Manager mosteneste clasa Employee
+  super().__init__(name, salary): apeleaza constructorul clasei de baza si initializeaza atributele comune
+  mgr_count: variabila de clasa pentru numarul de manageri creati.
+  Constructorul adauga pozitia si departamentul managerului.
+  isinstance(task, dict): verifica daca parametrul task este dictionar. Daca da, taskurile sunt copiate in self.tasks; altfel, parametrul este tratat ca numele unui singur task
+  Metoda display_employee() este suprascrisa (overriding). Pentru X % 6 = 1 afiseaza numai numele managerului.
+
+iii. main.py
+  Defineste X si Y.
+  Calculeaza numarul de manageri si de taskuri cu impartire intreaga.
+  Creeaza un obiect Employee si obiectele Manager.
+  Apeleaza display_employee() pentru angajat si pentru fiecare manager.
+  Afiseaza empCount prin instanta Employee si prin instanta Manager. Deoarece Manager mosteneste Employee, ambele instante acceseaza acelasi contor al clasei de baza.
+
+[ Problema 2]
+
+  Path(__file__).with_name("data.csv"): construieste calea catre CSV din acelasi director cu programul.
+  pd.read_csv(): importa datele intr-un DataFrame Pandas.
+  head(X): selecteaza primele X randuri.
+  tail(Y): selecteaza ultimele Y randuri.
+  plt.subplots(): creeaza figura si axele pentru grafice.
+  plot(): deseneaza seriile de date.
+  marker="^": selecteaza markerul triunghi cu varful in sus.
+  color="blue" si color="yellow": stabilesc culorile cerute pentru X % 6 == 1.
+  plt.show(): afiseaza ferestrele grafice.
+
+Detalii grafice:
+  *Primul set: foloseste patru subploturi (cate unul pentru fiecare coloana), deoarece valorile coloanelor au scari diferite.
+  *Al doilea set: reprezinta primele 13 randuri din coloanele Durata, Puls si Calorii.
+  *Al treilea set: reprezinta ultimele 7 randuri din Durata si Puls.
+  *Tratarea valorilor lipsa: In CSV exista cateva celule goale la coloana Calorii. Pandas le citeste ca valori lipsa (NaN), iar Matplotlib lasa intreruperi in linie in acele puncte; programul nu inventeaza valori.
+
+
+3. Referinte bibliografice
+  -W3Schools - Python Classes:
+    https://www.w3schools.com/python/python_classes.asp
+  -W3Schools - Python Inheritance:
+    https://www.w3schools.com/python/python_inheritance.asp
+  -W3Schools - Pandas Tutorial:
+    https://www.w3schools.com/python/pandas/default.asp
+  -W3Schools - Matplotlib Tutorial:
+    https://www.w3schools.com/python/matplotlib_intro.asp
+  -Documentatia oficiala Pandas: https://pandas.pydata.org/docs/
+
+  -Documentatia oficiala Matplotlib: https://matplotlib.org/stable/
+
+4. Conversatia AI
+	https://chatgpt.com/share/6b203ebe-7e98-83eb-afed-e0b528ee9c26
